@@ -9,9 +9,10 @@ class TestRmaDeliveryUom(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.dozen = cls.env.ref("uom.product_uom_dozen")
-        cls.product = cls.env["product.product"].create({
-            "name": "Prodotto RMA demo", "type": "product", "uom_id": cls.dozen.id, "uom_po_id": cls.dozen.id,
-        })
+        vals = {"name": "Prodotto RMA demo", "type": "product", "uom_id": cls.dozen.id, "uom_po_id": cls.dozen.id}
+        if "product_typology_selection" in cls.env["product.template"]._fields:
+            vals["product_typology_selection"] = "is_free"  # milor_product: niente nome/codice generati
+        cls.product = cls.env["product.template"].create(vals).product_variant_id
         cls.partner = cls.env["res.partner"].create({"name": "Cliente RMA demo"})
 
     def _rma(self, lines):
