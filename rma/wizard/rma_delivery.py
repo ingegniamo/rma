@@ -99,6 +99,9 @@ class RmaReDeliveryWizard(models.TransientModel):
         elif delivery_type == "return" and len(rma) == 1 and len(rma.line_ids) == 1:
             res.update(
                 product_uom_qty=rma.remaining_qty if rma.remaining_qty > 0.0 else 0.0,
+                # stessa unità della riga RMA: senza default l'operatore sceglieva "Unità" e
+                # la consegna di un prodotto gestito a paia nasceva in mezze paia
+                product_uom=rma.line_ids.product_uom.id,
             )
         return res
 

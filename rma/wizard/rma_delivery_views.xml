@@ -25,6 +25,8 @@
                                 name="product_uom"
                                 groups="uom.group_uom"
                                 required="rma_count == 1 and type == 'return'"
+                                readonly="1"
+                                force_save="1"
                             />
                         </div>
                     </group>
